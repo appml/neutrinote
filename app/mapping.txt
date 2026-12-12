@@ -3,8 +3,8 @@
 # min_api: 26
 # common_typos_disable
 # {"id":"com.android.tools.r8.mapping","version":"2.2"}
-# pg_map_id: c350aaf58733ce08f1b604f49efdaf27a3bf823fea0f5521fc28019fd3236640
-# pg_map_hash: SHA-256 c350aaf58733ce08f1b604f49efdaf27a3bf823fea0f5521fc28019fd3236640
+# pg_map_id: 7cc14d2e57602735c7cdc48189dc1e2c616cbddba981eb45abe6a28d1f706bf8
+# pg_map_hash: SHA-256 7cc14d2e57602735c7cdc48189dc1e2c616cbddba981eb45abe6a28d1f706bf8
 _COROUTINE.ArtificialStackFrames -> u8:
 # {"id":"sourceFile","fileName":"CoroutineDebugging.kt"}
     1:4:void <init>():17:17 -> <init>
@@ -85588,28 +85588,19 @@ com.amulyakhare.textdrawable.TextDrawable -> gr1:
     int height -> c
     int width -> d
     int fontSize -> e
-    1:2:android.graphics.drawable.shapes.RectShape com.amulyakhare.textdrawable.TextDrawable$Builder.access$000(com.amulyakhare.textdrawable.TextDrawable$Builder):139:139 -> <init>
-    1:2:void <init>(com.amulyakhare.textdrawable.TextDrawable$Builder):28 -> <init>
+    1:6:void <init>(com.amulyakhare.textdrawable.TextDrawable$Builder):28:28 -> <init>
       # {"id":"com.android.tools.r8.residualsignature","signature":"(Ldr1;)V"}
-    3:6:void <init>(com.amulyakhare.textdrawable.TextDrawable$Builder):28:28 -> <init>
     7:8:void <init>(com.amulyakhare.textdrawable.TextDrawable$Builder):32:32 -> <init>
     9:10:void <init>(com.amulyakhare.textdrawable.TextDrawable$Builder):33:33 -> <init>
-    11:12:java.lang.String com.amulyakhare.textdrawable.TextDrawable$Builder.access$400(com.amulyakhare.textdrawable.TextDrawable$Builder):139:139 -> <init>
-    11:12:void <init>(com.amulyakhare.textdrawable.TextDrawable$Builder):37 -> <init>
-    13:14:void <init>(com.amulyakhare.textdrawable.TextDrawable$Builder):37:37 -> <init>
-    15:16:int com.amulyakhare.textdrawable.TextDrawable$Builder.access$500(com.amulyakhare.textdrawable.TextDrawable$Builder):139:139 -> <init>
-    15:16:void <init>(com.amulyakhare.textdrawable.TextDrawable$Builder):38 -> <init>
-    17:18:int com.amulyakhare.textdrawable.TextDrawable$Builder.access$600(com.amulyakhare.textdrawable.TextDrawable$Builder):139:139 -> <init>
-    17:18:void <init>(com.amulyakhare.textdrawable.TextDrawable$Builder):41 -> <init>
-    19:20:void <init>(com.amulyakhare.textdrawable.TextDrawable$Builder):41:41 -> <init>
+    11:14:void <init>(com.amulyakhare.textdrawable.TextDrawable$Builder):37:37 -> <init>
+    15:16:void <init>(com.amulyakhare.textdrawable.TextDrawable$Builder):38:38 -> <init>
+    17:20:void <init>(com.amulyakhare.textdrawable.TextDrawable$Builder):41:41 -> <init>
     21:27:void <init>(com.amulyakhare.textdrawable.TextDrawable$Builder):42:42 -> <init>
     28:31:void <init>(com.amulyakhare.textdrawable.TextDrawable$Builder):43:43 -> <init>
     32:35:void <init>(com.amulyakhare.textdrawable.TextDrawable$Builder):44:44 -> <init>
     36:38:void <init>(com.amulyakhare.textdrawable.TextDrawable$Builder):45:45 -> <init>
     39:43:void <init>(com.amulyakhare.textdrawable.TextDrawable$Builder):46:46 -> <init>
-    44:45:android.graphics.Typeface com.amulyakhare.textdrawable.TextDrawable$Builder.access$800(com.amulyakhare.textdrawable.TextDrawable$Builder):139:139 -> <init>
-    44:45:void <init>(com.amulyakhare.textdrawable.TextDrawable$Builder):47 -> <init>
-    46:48:void <init>(com.amulyakhare.textdrawable.TextDrawable$Builder):47:47 -> <init>
+    44:48:void <init>(com.amulyakhare.textdrawable.TextDrawable$Builder):47:47 -> <init>
     49:54:void <init>(com.amulyakhare.textdrawable.TextDrawable$Builder):48:48 -> <init>
     55:57:void <init>(com.amulyakhare.textdrawable.TextDrawable$Builder):49:49 -> <init>
     58:62:void <init>(com.amulyakhare.textdrawable.TextDrawable$Builder):53:53 -> <init>
@@ -85629,22 +85620,16 @@ com.amulyakhare.textdrawable.TextDrawable -> gr1:
     1:2:com.amulyakhare.textdrawable.TextDrawable$IShapeBuilder builder():136:136 -> builder
       # {"id":"com.android.tools.r8.residualsignature","signature":"()Lfr1;"}
     3:5:void com.amulyakhare.textdrawable.TextDrawable$Builder.<init>():165:165 -> builder
-    3:5:void com.amulyakhare.textdrawable.TextDrawable$Builder.<init>(com.amulyakhare.textdrawable.TextDrawable$1):139 -> builder
     3:5:com.amulyakhare.textdrawable.TextDrawable$IShapeBuilder builder():136 -> builder
     6:12:void com.amulyakhare.textdrawable.TextDrawable$Builder.<init>():166:166 -> builder
-    6:12:void com.amulyakhare.textdrawable.TextDrawable$Builder.<init>(com.amulyakhare.textdrawable.TextDrawable$1):139 -> builder
     6:12:com.amulyakhare.textdrawable.TextDrawable$IShapeBuilder builder():136 -> builder
     13:14:void com.amulyakhare.textdrawable.TextDrawable$Builder.<init>():167:167 -> builder
-    13:14:void com.amulyakhare.textdrawable.TextDrawable$Builder.<init>(com.amulyakhare.textdrawable.TextDrawable$1):139 -> builder
     13:14:com.amulyakhare.textdrawable.TextDrawable$IShapeBuilder builder():136 -> builder
     15:21:void com.amulyakhare.textdrawable.TextDrawable$Builder.<init>():172:172 -> builder
-    15:21:void com.amulyakhare.textdrawable.TextDrawable$Builder.<init>(com.amulyakhare.textdrawable.TextDrawable$1):139 -> builder
     15:21:com.amulyakhare.textdrawable.TextDrawable$IShapeBuilder builder():136 -> builder
     22:31:void com.amulyakhare.textdrawable.TextDrawable$Builder.<init>():173:173 -> builder
-    22:31:void com.amulyakhare.textdrawable.TextDrawable$Builder.<init>(com.amulyakhare.textdrawable.TextDrawable$1):139 -> builder
     22:31:com.amulyakhare.textdrawable.TextDrawable$IShapeBuilder builder():136 -> builder
     32:34:void com.amulyakhare.textdrawable.TextDrawable$Builder.<init>():174:174 -> builder
-    32:34:void com.amulyakhare.textdrawable.TextDrawable$Builder.<init>(com.amulyakhare.textdrawable.TextDrawable$1):139 -> builder
     32:34:com.amulyakhare.textdrawable.TextDrawable$IShapeBuilder builder():136 -> builder
     1:3:void draw(android.graphics.Canvas):72:72 -> draw
     4:7:void draw(android.graphics.Canvas):73:73 -> draw
@@ -85671,9 +85656,7 @@ com.amulyakhare.textdrawable.TextDrawable$Builder -> dr1:
     1:2:com.amulyakhare.textdrawable.TextDrawable build(java.lang.String,int):269:269 -> build
       # {"id":"com.android.tools.r8.residualsignature","signature":"(Ljava/lang/String;I)Lgr1;"}
     3:4:com.amulyakhare.textdrawable.TextDrawable build(java.lang.String,int):270:270 -> build
-    5:6:com.amulyakhare.textdrawable.TextDrawable build(java.lang.String,int):271:271 -> build
-    7:10:void com.amulyakhare.textdrawable.TextDrawable.<init>(com.amulyakhare.textdrawable.TextDrawable$Builder,com.amulyakhare.textdrawable.TextDrawable$1):13:13 -> build
-    7:10:com.amulyakhare.textdrawable.TextDrawable build(java.lang.String,int):271 -> build
+    5:10:com.amulyakhare.textdrawable.TextDrawable build(java.lang.String,int):271:271 -> build
     1:3:com.amulyakhare.textdrawable.TextDrawable buildRound(java.lang.String,int):263:263 -> buildRound
       # {"id":"com.android.tools.r8.residualsignature","signature":"(Ljava/lang/String;I)Lgr1;"}
     4:8:com.amulyakhare.textdrawable.TextDrawable buildRound(java.lang.String,int):264:264 -> buildRound

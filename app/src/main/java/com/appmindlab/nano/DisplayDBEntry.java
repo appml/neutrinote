@@ -279,6 +279,7 @@ public class DisplayDBEntry extends AppCompatActivity implements PopupMenu.OnMen
     private String mIndentChar = Const.INDENTATION;
     private String mCustomDateFormat = "";
     private String mCustomTimeFormat = "";
+    private String mCustomShareContext = "";
     private boolean mMarkdownLocalCache = true;
     private boolean mEvalBuiltInVariables = false;
     private int mWorkingSetSize = Const.WORKING_SET_SIZE;
@@ -1488,6 +1489,11 @@ public class DisplayDBEntry extends AppCompatActivity implements PopupMenu.OnMen
             // Safe for undo
             if (mSnapshotSafe)
                 updateUndo();
+
+            // Add custom share context if enabled
+            if ((mCustomShareContext != null) && (mCustomShareContext.length() > 0)) {
+                mSharedContent = evalVariables(mCustomShareContext, false) + Const.NEWLINE + Const.NEWLINE + mSharedContent;
+            }
 
             if ((content != null) && (content.length() > 0)) {
                 content = content + Const.NEWLINE + Const.NEWLINE + mSharedContent + Const.NEWLINE;
@@ -7760,6 +7766,7 @@ public class DisplayDBEntry extends AppCompatActivity implements PopupMenu.OnMen
             mIndentChar = mSharedPreferences.getString(Const.PREF_INDENT_CHAR, Const.INDENTATION);
             mCustomDateFormat = mSharedPreferences.getString(Const.PREF_CUSTOM_DATE_FORMAT, "");
             mCustomTimeFormat = mSharedPreferences.getString(Const.PREF_CUSTOM_TIME_FORMAT, "");
+            mCustomShareContext = mSharedPreferences.getString(Const.PREF_CUSTOM_SHARE_CONTEXT, "");
             mMarkdownLocalCache = mSharedPreferences.getBoolean(Const.PREF_MARKDOWN_LOCAL_CACHE, true);
             mCanvasStrokes = mSharedPreferences.getString(Const.PREF_CANVAS_STROKES, Const.DEFAULT_CANVAS_STROKES);
             mFontSizeList = mSharedPreferences.getString(Const.PREF_FONT_SIZE_LIST, Const.DEFAULT_FONT_SIZE_LIST);

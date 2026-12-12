@@ -76,6 +76,7 @@ public class Const {
     protected final static String PREF_INDENT_CHAR = "com.appmindlab.nano.pref_indent_char";
     protected final static String PREF_CUSTOM_DATE_FORMAT = "com.appmindlab.nano.pref_custom_date_format";
     protected final static String PREF_CUSTOM_TIME_FORMAT = "com.appmindlab.nano.pref_custom_time_format";
+    protected final static String PREF_CUSTOM_SHARE_CONTEXT = "com.appmindlab.nano.pref_custom_share_context";
     protected final static String PREF_ICON_BEHAVIOR = "com.appmindlab.nano.pref_icon_behavior";
     protected final static String PREF_MARKDOWN_LOCAL_CACHE = "com.appmindlab.nano.pref_markdown_local_cache";
     protected final static String PREF_PREVIEW_MODE = "com.appmindlab.nano.pref_preview_mode";
@@ -141,6 +142,7 @@ public class Const {
             PREF_INDENT_CHAR,
             PREF_CUSTOM_DATE_FORMAT,
             PREF_CUSTOM_TIME_FORMAT,
+            PREF_CUSTOM_SHARE_CONTEXT,
             PREF_ICON_BEHAVIOR,
             PREF_MARKDOWN_LOCAL_CACHE,
             PREF_PREVIEW_MODE,
