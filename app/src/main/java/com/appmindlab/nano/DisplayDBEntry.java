@@ -1492,7 +1492,13 @@ public class DisplayDBEntry extends AppCompatActivity implements PopupMenu.OnMen
 
             // Add custom share context if enabled
             if ((mCustomShareContext != null) && (mCustomShareContext.length() > 0)) {
-                mSharedContent = evalVariables(mCustomShareContext, false) + Const.NEWLINE + Const.NEWLINE + mSharedContent;
+                if (mCustomShareContext.contains(Const.SHARED_CONTENT_VAR)) {  // Multi-line context
+                    mSharedContent = evalVariables(mCustomShareContext, false);
+                    mSharedContent = mSharedContent.replace(Const.NEWLINE_ENTITY, System.getProperty("line.separator"));
+                }
+                else {  // Single line context
+                    mSharedContent = evalVariables(mCustomShareContext, false) + Const.NEWLINE + Const.NEWLINE + mSharedContent;
+                }
             }
 
             if ((content != null) && (content.length() > 0)) {
@@ -2200,6 +2206,9 @@ public class DisplayDBEntry extends AppCompatActivity implements PopupMenu.OnMen
 
             if ((mAccessed != null) && (str.contains(Const.ACCESSED_VAR)))
                 str = str.replaceAll(Const.ACCESSED_VAR, sdf.format(mAccessed));
+
+            if ((mSharedContent != null) && (str.contains(Const.SHARED_CONTENT_VAR)))
+                str = str.replace(Const.SHARED_CONTENT_VAR, mSharedContent);
 
             if (str.contains(Const.CUSTOM_VAR_PREFIX)) {
                 String[] shortcuts = loadShortcuts();

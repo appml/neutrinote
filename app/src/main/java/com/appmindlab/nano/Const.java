@@ -516,6 +516,7 @@ public class Const {
     protected final static String NEXT_MONTH_VAR = "@month+";
     protected final static String LAST_WEEK_VAR = "@week-";
     protected final static String NEXT_WEEK_VAR = "@week+";
+    protected final static String SHARED_CONTENT_VAR = "@shared";
 
     // Custom variables
     protected final static String CUSTOM_VAR_PREFIX = "@@";
