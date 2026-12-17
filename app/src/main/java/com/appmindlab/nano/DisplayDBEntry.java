@@ -1493,8 +1493,8 @@ public class DisplayDBEntry extends AppCompatActivity implements PopupMenu.OnMen
             // Add custom share context if enabled
             if ((mCustomShareContext != null) && (mCustomShareContext.length() > 0)) {
                 if (mCustomShareContext.contains(Const.SHARED_CONTENT_VAR)) {  // Multi-line context
+                    mCustomShareContext = mCustomShareContext.replace(Const.NEWLINE_ESCAPED, System.getProperty("line.separator"));
                     mSharedContent = evalVariables(mCustomShareContext, false);
-                    mSharedContent = mSharedContent.replace(Const.NEWLINE_ENTITY, System.getProperty("line.separator"));
                 }
                 else {  // Single line context
                     mSharedContent = evalVariables(mCustomShareContext, false) + Const.NEWLINE + Const.NEWLINE + mSharedContent;

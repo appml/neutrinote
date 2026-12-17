@@ -525,6 +525,7 @@ public class Const {
     protected final static String INDENTATION = "    ";    // 4 spaces
     protected final static char SPACE_CHAR = ' ';
     protected final static String NEWLINE = "\n";
+    protected final static String NEWLINE_ESCAPED = "\\n";
     protected final static char NEWLINE_CHAR = '\n';
     protected final static String NEWLINE_ENTITY = "<nano:br>";
     protected final static String SPACE_ENTITY = "<nano:sp>";
