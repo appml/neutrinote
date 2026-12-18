@@ -1496,6 +1496,10 @@ public class DisplayDBEntry extends AppCompatActivity implements PopupMenu.OnMen
                     mCustomShareContext = mCustomShareContext.replace(Const.NEWLINE_ESCAPED, System.getProperty("line.separator"));
                     mSharedContent = evalVariables(mCustomShareContext, false);
                 }
+                else if (mCustomShareContext.contains(Const.NEWLINE_ESCAPED)) {
+                    mCustomShareContext = mCustomShareContext.replace(Const.NEWLINE_ESCAPED, System.getProperty("line.separator"));
+                    mSharedContent = evalVariables(mCustomShareContext, false) + mSharedContent;
+                }
                 else {  // Single line context
                     mSharedContent = evalVariables(mCustomShareContext, false) + Const.NEWLINE + Const.NEWLINE + mSharedContent;
                 }
