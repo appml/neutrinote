@@ -1,2 +1,0 @@
-v4.6.8
-- Fixed toolbar in popup view.

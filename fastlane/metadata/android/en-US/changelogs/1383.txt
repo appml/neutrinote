@@ -1,3 +1,0 @@
-v4.6.3
-- Fixed shell command resource leaks.
-- Caught missing app exceptions.

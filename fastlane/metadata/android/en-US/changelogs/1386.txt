@@ -1,2 +1,0 @@
-v4.6.6
-- Fixed text selection scrolling issue.
