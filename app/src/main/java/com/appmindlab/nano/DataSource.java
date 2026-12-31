@@ -894,6 +894,10 @@ public class DataSource {
         return cursor;
     }
 
+    private static String literalContainsPattern(String text) {
+        return "%" + text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%";
+    }
+
     // Get all active records by metadata match
     public Cursor getAllActiveRecordsByMetadataCursor(String criteria, String orderBy, String orderDirection, String mode) {
         Cursor cursor;
@@ -908,8 +912,8 @@ public class DataSource {
         if (criteria.length() > 0)
             cursor = mDatabase.query(DBHelper.TABLE,
                     columns,
-                    "(" + DBHelper.COLUMN_METADATA + " LIKE ?) AND (" + DBHelper.COLUMN_DELETED + " = 0) AND (" + DBHelper.COLUMN_TITLE + " NOT LIKE ?)" + " AND " + Const.EXCLUDE_LARGE_FILES,
-                    new String[]{"%" + criteria + "%", getFilter()},
+                    "(" + DBHelper.COLUMN_METADATA + " LIKE ? ESCAPE '\\') AND (" + DBHelper.COLUMN_DELETED + " = 0) AND (" + DBHelper.COLUMN_TITLE + " NOT LIKE ?)" + " AND " + Const.EXCLUDE_LARGE_FILES,
+                    new String[]{literalContainsPattern(criteria), getFilter()},
                     null,
                     null,
                     orderBy + " " + orderDirection);
@@ -1323,8 +1327,8 @@ public class DataSource {
 
             cursor = mDatabase.query(DBHelper.TABLE,
                     columns,
-                    "(" + DBHelper.COLUMN_TITLE + " LIKE ?) AND (" + DBHelper.COLUMN_DELETED + " = 0) AND (" + DBHelper.COLUMN_TITLE + " NOT LIKE ?)" + " AND " + Const.EXCLUDE_LARGE_FILES,
-                    new String[]{"%" + criteria + "%", getFilter()},
+                    "(" + DBHelper.COLUMN_TITLE + " LIKE ? ESCAPE '\\') AND (" + DBHelper.COLUMN_DELETED + " = 0) AND (" + DBHelper.COLUMN_TITLE + " NOT LIKE ?)" + " AND " + Const.EXCLUDE_LARGE_FILES,
+                    new String[]{literalContainsPattern(criteria), getFilter()},
                     null,
                     null,
                     orderBy + " " + orderDirection);
@@ -1346,8 +1350,8 @@ public class DataSource {
             if (criteria.length() > 0)
                 cursor = mDatabase.query(DBHelper.TABLE,
                         columns,
-                        "(" + DBHelper.COLUMN_METADATA + " LIKE ?) AND (" + DBHelper.COLUMN_DELETED + " = 0) AND (" + DBHelper.COLUMN_TITLE + " NOT LIKE ?)" + " AND " + Const.EXCLUDE_LARGE_FILES,
-                        new String[]{"%" + criteria + "%", getFilter()},
+                        "(" + DBHelper.COLUMN_METADATA + " LIKE ? ESCAPE '\\') AND (" + DBHelper.COLUMN_DELETED + " = 0) AND (" + DBHelper.COLUMN_TITLE + " NOT LIKE ?)" + " AND " + Const.EXCLUDE_LARGE_FILES,
+                        new String[]{literalContainsPattern(criteria), getFilter()},
                         null,
                         null,
                         orderBy + " " + orderDirection);
@@ -1377,8 +1381,8 @@ public class DataSource {
 
             cursor = mDatabase.query(DBHelper.TABLE,
                     columns,
-                    "(" + DBHelper.COLUMN_METADATA + " LIKE ?) AND (" + DBHelper.COLUMN_DELETED + " = 0) AND (" + DBHelper.COLUMN_TITLE + " NOT LIKE ?)" + " AND " + Const.EXCLUDE_LARGE_FILES,
-                    new String[]{"%" + criteria + "%", getFilter()},
+                    "(" + DBHelper.COLUMN_METADATA + " LIKE ? ESCAPE '\\') AND (" + DBHelper.COLUMN_DELETED + " = 0) AND (" + DBHelper.COLUMN_TITLE + " NOT LIKE ?)" + " AND " + Const.EXCLUDE_LARGE_FILES,
+                    new String[]{literalContainsPattern(criteria), getFilter()},
                     null,
                     null,
                     orderBy + " " + orderDirection);
@@ -1819,11 +1823,13 @@ public class DataSource {
                     orderBy + " " + orderDirection);
         }
         else {
+            String pattern = literalContainsPattern(criteria);
             cursor = mDatabase.query(DBHelper.TABLE,
                     getSearchColumns(mode),
-                    "(" + DBHelper.COLUMN_TITLE + " LIKE ? OR " + DBHelper.COLUMN_CONTENT + " GLOB ? OR " + DBHelper.COLUMN_CONTENT + " LIKE ? COLLATE NOCASE OR " + DBHelper.COLUMN_METADATA + " LIKE ?) AND (" + DBHelper.COLUMN_DELETED + " = 0) AND (" + DBHelper.COLUMN_TITLE + " NOT LIKE ? )" + " AND " + Const.EXCLUDE_LARGE_FILES,
-                    new String[]{"%" + criteria + "%", criteria, "%" + criteria + "%", "%" + criteria + "%", getFilter()},
-
+                    "(" + DBHelper.COLUMN_TITLE + " LIKE ? ESCAPE '\\' OR " + DBHelper.COLUMN_CONTENT + " GLOB ? OR "
+                            + DBHelper.COLUMN_CONTENT + " LIKE ? ESCAPE '\\' COLLATE NOCASE OR " + DBHelper.COLUMN_METADATA + " LIKE ? ESCAPE '\\') AND ("
+                            + DBHelper.COLUMN_DELETED + " = 0) AND (" + DBHelper.COLUMN_TITLE + " NOT LIKE ? )" + " AND " + Const.EXCLUDE_LARGE_FILES,
+                    new String[]{pattern, criteria, pattern, pattern, getFilter()},
                     null,
                     null,
                     orderBy + " " + orderDirection);
