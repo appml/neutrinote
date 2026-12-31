@@ -1162,10 +1162,12 @@ public class DisplayDBEntry extends AppCompatActivity implements PopupMenu.OnMen
         }
 
         // Alter state
-        if ((Utils.isLandscapeMode(this)) && ((allowToolBarSwitch) || (fromCompactToolBar)))
-            mCompactToolBar = true;
-        else if (Utils.isPortraitMode(this) && (!allowToolBarSwitch) && (fromCompactToolBar))
-            mCompactToolBar = true;
+        if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {    // Only safe for Android 14 or lower
+            if ((Utils.isLandscapeMode(this) || (Utils.checkPopupWindowMode(this))) && ((allowToolBarSwitch) || (fromCompactToolBar)))
+                mCompactToolBar = true;
+            else if (Utils.isPortraitMode(this) && (!allowToolBarSwitch) && (fromCompactToolBar))
+                mCompactToolBar = true;
+        }
 
         // Render
         if (mCompactToolBar)
