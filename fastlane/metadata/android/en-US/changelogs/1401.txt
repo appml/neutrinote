@@ -1,0 +1,2 @@
+v4.7.2
+- Escape SQLite LIKE wildcards (% and _) in literal note search (contributed by growvv).
